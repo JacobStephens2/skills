@@ -4,6 +4,8 @@ from pathlib import Path
 
 
 class ProtocolTests(unittest.TestCase):
+    """Check the gates and input boundary stated in the Markdown protocol."""
+
     def setUp(self):
         skill = Path(__file__).resolve().parents[1] / "SKILL.md"
         _, self.audit, self.output = re.split(
@@ -15,12 +17,12 @@ class ProtocolTests(unittest.TestCase):
         output_criterion = self.output.split("*Completion criterion:*", 1)[1].lower()
 
         self.assertNotIn("final synthesis", audit_criterion)
-        self.assertRegex(audit_criterion, r"\b(return\w*|hand[ -]?off)\b")
+        self.assertIn("returns the audit findings or identifies the topic", audit_criterion)
         self.assertIn("audit", output_criterion)
 
     def test_blind_dissenter_receives_no_hypothesis_mapping(self):
-        dissenter_tasks = self.audit.split("Instruct the dissenter to:", 1)[1]
-        dissenter_tasks = dissenter_tasks.split("*Completion criterion:*", 1)[0]
+        instructions = self.audit.split("Instruct the dissenter to:", 1)[1]
+        dissenter_tasks = instructions.strip().split("\n\n", 1)[0]
 
         self.assertNotRegex(dissenter_tasks, r"\bH[01]\b")
 
