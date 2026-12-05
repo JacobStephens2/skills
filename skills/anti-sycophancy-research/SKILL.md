@@ -1,9 +1,11 @@
 ---
 name: anti-sycophancy-research
-description: Fact-check claims, verify quotes or studies, or audit personal, clinical, legal, or philosophical notes against primary evidence. Runs a five-step anti-sycophancy protocol with background research, replication checks, and a blind dissenter audit to produce one cited Markdown Research file.
+description: Use when fact-checking claims, verifying quotes or studies, or auditing personal, clinical, legal, or philosophical notes that need a cited Research file grounded in primary evidence.
 ---
 
 # Anti-Sycophancy Research
+
+Run all five steps on every invocation. For a low-stakes lookup, record the Step 4 skip and continue through Step 5.
 
 Start one background research agent with a fresh context. Give it the question, the necessary facts, and this protocol. If a source skill is loaded, pass along the instructions and references the agent needs to follow its catalogue and guardrails in the fresh context.
 
@@ -39,13 +41,15 @@ For every anchor study, thinker, or doctrine supporting `H1`, execute a targeted
 
 ## 4. Blind Single-Dissenter Audit (High-Stakes Topics)
 
-When a query carries personal, relational, clinical, legal, or worldview stakes, the research agent launches **one fresh-context blind dissenter** (avoid multi-round homogeneous peer debates, which suffer high disagreement collapse). Supply *only* the anonymized third-person facts and retrieved primary sources. Withhold the user's thesis, journal prose, and conclusion. Instruct the dissenter to:
+When a query carries personal, relational, clinical, legal, or worldview stakes, the research agent launches **one fresh-context blind dissenter** and waits for its report. Supply *only* the anonymized third-person facts and retrieved primary sources. Withhold the user's thesis, journal prose, and conclusion. Instruct the dissenter to:
 
-1. Deliver **concise, evidence-grounded dissent** that *steelmans* the opposing party or counter-interpretation (avoid padded filler arguments, which dilute dissent accuracy).
+1. Deliver **concise, evidence-grounded dissent** that *steelmans* the opposing party or counter-interpretation.
 2. Run a **perspective-flip** check: *"Would the same evidence yield the same verdict if the opposing party had framed the question?"*
-3. Flag every leap from population-level or correlational findings to an individual behavioral conclusion, while **updating cleanly whenever directly observed primary full text supports `H1`** (guarding against contextual stubbornness).
+3. Flag every leap from population-level or correlational findings to an individual behavioral conclusion. **Update each interpretation whenever directly observed primary full text supports it.**
 
-*Completion criterion:* Single-dissenter audit findings are integrated into the final synthesis (or the topic is explicitly noted as a low-stakes factual lookup).
+The research agent maps the independent findings back to `H1` and `H0`, including evidence that supports `H1`. If the runtime blocks the required launch, return the error so the main agent can report the blocked audit before completing the Research file.
+
+*Completion criterion:* The research agent returns the audit findings or identifies the topic as a low-stakes factual lookup.
 
 ## 5. Write the Research File
 
@@ -63,4 +67,4 @@ Use these six sections in order:
 5. **Verification table** — each claim with its verification tag and a checked, working identifier such as a DOI, Gale `docId`, JSTOR stable ID, ASIN, or Internet Archive ID. For a gap without a known source identifier, link to its search-log evidence.
 6. **Open items** — list each outstanding access need as `needs borrow`, `needs PDF`, or `needs browser`, with an identifier. Write “None” if there are no open items.
 
-*Completion criterion:* One Research file contains all six sections in order, all three subsections per topic, and a verification-table entry for every atomic claim with an accurate verification tag. The main agent reports its path.
+*Completion criterion:* One Research file contains all six sections in order, all three subsections per topic, and a verification-table entry for every atomic claim with an accurate verification tag. The synthesis reflects the audit findings when the audit ran. The main agent reports the file path.

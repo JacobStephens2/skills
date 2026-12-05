@@ -35,6 +35,7 @@ done
 ```
 
 Invoke a skill by name, for example `$granola-transcripts`, `$explainer-video`, or `$anti-sycophancy-research`.
+High-stakes research requires nested agents. See the [skill's runtime setup](skills/anti-sycophancy-research/README.md).
 Granola transcript retrieval uses `GRANOLA_API_KEY` from the environment.
 Explainer video narration uses `ELEVENLABS_API_KEY`; rendering needs Node with
 Playwright (Chromium) and ffmpeg.
