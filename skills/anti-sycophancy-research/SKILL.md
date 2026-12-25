@@ -1,6 +1,7 @@
 ---
 name: anti-sycophancy-research
-description: Fact-check claims, verify quotes or studies, write a primary-source Research file, or run embedded high-stakes verification for another workflow.
+description: Run a primary-source, blind-dissenter research audit on high-stakes or contested claims.
+disable-model-invocation: true
 ---
 
 # Anti-Sycophancy Research
@@ -28,7 +29,7 @@ Write **2–3 concise targets** plus relevant base rates before the first search
 
 Start with open scholarly APIs and canonical primary sources, preferring scriptable retrieval over manual browsing whenever equivalent. Follow any loaded source skill's catalogue and guardrails.
 
-Draft claims directly from retrieved raw primary texts. Because main-text narrative conclusions exhibit spin at rates comparable to abstracts, inspect **Methods, primary-outcome Results, and Tables** directly (exact `N`, endpoint, effect size, CI, design). Filter for verifiable factual and statistical claims and check them via independent queries unconditioned on draft prose. Log every query and database searched, including the evidence behind each confirmed gap.
+Draft claims directly from retrieved raw primary texts. Pair **explanatory/process mechanism studies** with **outcome meta-analyses** so evidence illuminates the lived phenomenon rather than defaulting solely to broad trial averages. Because main-text narrative conclusions exhibit spin at rates comparable to abstracts, inspect **Methods, primary-outcome Results, and Tables** directly (exact `N`, endpoint, effect size, CI, design). Filter for verifiable factual and statistical claims and check them via independent queries unconditioned on draft prose. **No uninspected zero-hit claims:** report `"0 hits in [Author Year]"` only after directly inspecting that work's full text or tables; scope `[gap-confirmed]` strictly to the databases and queries actually checked. Log every query and database searched, including the evidence behind each confirmed gap.
 
 *Completion criterion:* Every central factual or statistical claim is grounded in directly observed raw full text (Methods/Results/Tables), or tagged `[abstract-verified]` / `[gap-confirmed]` alongside exact queries and databases searched.
 
